@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanSahayak | Government Scheme Discovery</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #174c3c;
+    --secondary: #e7f2eb;
+    --accent: #e5a33b;
+    --dark: #172b24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8faf8;
+    color: var(--dark);
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--primary) !important;
+    font-size: 25px;
+}
+
+.nav-link {
+    color: #344b40;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #d18c22;
+}
+
+.hero {
+    background: linear-gradient(120deg, #123d30, #267458);
+    color: white;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 800;
+}
+
+.hero p {
+    color: #e0eee6;
+    line-height: 1.9;
+}
+
+.btn-main {
+    background: var(--accent);
+    color: #172b24;
+    border: none;
+    padding: 13px 27px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.btn-main:hover {
+    background: #f0b34e;
+    color: #172b24;
+}
+
+.btn-green {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+}
+
+.btn-green:hover {
+    background: #286d52;
+    color: white;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.section-title {
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #6b7b71;
+    margin-bottom: 35px;
+}
+
+.feature-card, .category-card, .scheme-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e8eee9;
+    height: 100%;
+    transition: .25s;
+}
+
+.feature-card:hover, .category-card:hover, .scheme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.07);
+}
+
+.category-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.form-box {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(23,76,60,.12);
+}
+
+.match-score {
+    color: #19734b;
+    font-weight: 700;
+    background: #e6f5ec;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.scheme-card h5 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.detail-box {
+    background: #f1f7f2;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #123d30;
+    color: white;
+    padding: 35px 0;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.small-note {
+    color: #77847b;
+    font-size: 13px;
+}
+
+@media(max-width:768px) {
+    .hero {
+        padding: 65px 0;
+    }
+    .form-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+    <a class="navbar-brand" href="#" onclick="showPage('home')">
+        🌿 JanSahayak
+    </a>
+
+    <button class="navbar-toggler" type="button"
+    data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('categories')">Categories</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('profile')">Find Schemes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+            </li>
+        </ul>
+    </div>
+</div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+<section class="hero">
+<div class="container">
+<div class="row align-items-center">
+    <div class="col-lg-7">
+        <h1>Discover Government Schemes Made Simple.</h1>
+
+        <p class="mt-4">
+            Find government schemes that may match your profile
+            and needs. Explore benefits, eligibility requirements
+            and official information in one place.
+        </p>
+
+        <button class="btn btn-main mt-3"
+        onclick="showPage('profile')">
+            Find Suitable Schemes →
+        </button>
+
+        <button class="btn btn-outline-light mt-3 ms-2"
+        onclick="showPage('categories')">
+            Explore Categories
+        </button>
+    </div>
+
+    <div class="col-lg-5 text-center mt-5 mt-lg-0">
+        <div style="font-size:150px;">🏛️</div>
+        <h4>Information for Everyone</h4>
+    </div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container text-center">
+    <h2 class="section-title">How JanSahayak Works</h2>
+    <p class="section-subtitle">
+        Three simple steps to discover relevant schemes.
+    </p>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="category-icon">👤</div>
+                <h5>1. Enter Your Details</h5>
+                <p>Provide basic profile information and support needs.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="category-icon">🔍</div>
+                <h5>2. Find Matches</h5>
+                <p>Explore schemes ranked using a simple matching system.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="category-icon">📄</div>
+                <h5>3. Explore Details</h5>
+                <p>Review benefits, eligibility and required documents.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="section" id="about" style="background:#eaf3ed">
+<div class="container text-center">
+    <h2 class="section-title">About JanSahayak</h2>
+    <p class="mx-auto" style="max-width:750px">
+        JanSahayak is a government scheme discovery prototype
+        designed to simplify access to information about
+        government assistance programmes. It organizes
+        information and helps users explore potentially relevant
+        schemes through profile-based matching.
+    </p>
+</div>
+</section>
+
+</div>
+
+<!-- CATEGORY PAGE -->
+<div id="categories" class="page section">
+<div class="container">
+    <h2 class="section-title text-center">Explore Categories</h2>
+    <p class="section-subtitle text-center">
+        Explore 15 areas of government assistance.
+    </p>
+
+    <div class="row g-4" id="categoryList"></div>
+</div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="profile" class="page section">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-9">
+
+    <div class="form-box">
+        <h2 class="section-title">Smart Profile Form</h2>
+        <p class="text-muted">
+            Enter your details to explore potentially relevant schemes.
+        </p>
+
+        <form id="profileForm">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-control"
+                    id="age" min="1" max="120" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">State</label>
+                    <select class="form-select" id="state" required>
+                        <option value="">Select State</option>
+                        <option>Tamil Nadu</option>
+                        <option>Kerala</option>
+                        <option>Karnataka</option>
+                        <option>Andhra Pradesh</option>
+                        <option>Telangana</option>
+                        <option>Maharashtra</option>
+                        <option>Delhi</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Annual Family Income (₹)</label>
+                    <input type="number" class="form-control"
+                    id="income" min="0" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Occupation</label>
+                    <select class="form-select" id="occupation" required>
+                        <option value="">Select Occupation</option>
+                        <option value="student">Student</option>
+                        <option value="farmer">Farmer</option>
+                        <option value="worker">Worker</option>
+                        <option value="business">Business Owner</option>
+                        <option value="employed">Employed</option>
+                        <option value="unemployed">Unemployed</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Support Needs</label>
+                    <p class="small-note">
+                        Select all areas you are interested in.
+                    </p>
+
+                    <div class="row g-2" id="supportOptions"></div>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn-green w-100">
+                        Find Matching Schemes →
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div id="results" class="page section">
+<div class="container">
+    <h2 class="section-title">Your Matching Results</h2>
+    <p class="text-muted">
+        These are illustrative matches based on your profile.
+    </p>
+
+    <div id="resultsList" class="row g-4 mt-2"></div>
+
+    <button class="btn-green mt-4"
+    onclick="showPage('profile')">
+        Edit Profile
+    </button>
+</div>
+</div>
+
+<!-- DETAILS PAGE -->
+<div id="details" class="page section">
+<div class="container">
+    <button class="btn btn-outline-secondary mb-4"
+    onclick="showPage('results')">
+        ← Back to Results
+    </button>
+
+    <div class="form-box">
+        <h2 class="section-title" id="detailTitle"></h2>
+        <p id="detailDescription" class="text-muted"></p>
+
+        <div class="detail-box">
+            <h5>🎯 Eligibility</h5>
+            <p id="detailEligibility"></p>
+        </div>
+
+        <div class="detail-box">
+            <h5>🎁 Benefits</h5>
+            <p id="detailBenefits"></p>
+        </div>
+
+        <div class="detail-box">
+            <h5>📑 Required Documents</h5>
+            <p id="detailDocuments"></p>
+        </div>
+
+        <p class="small-note">
+            This is demonstration information, not an official
+            eligibility decision. Verify current scheme conditions
+            with the responsible government department.
+        </p>
+
+        <a href="https://www.myscheme.gov.in/"
+        target="_blank" rel="noopener noreferrer"
+        class="btn-green">
+            Verify on Official Scheme Portal ↗
+        </a>
+    </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="container text-center">
+    <h4>🌿 JanSahayak</h4>
+    <p>Making Government Scheme Discovery Easier.</p>
+    <p class="small-note" style="color:#d3e3d9">
+        Student Project | Government Scheme Discovery
+    </p>
+    <p class="small-note" style="color:#d3e3d9">
+        Verify all scheme details through official government sources.
+    </p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// 1. PAGE NAVIGATION
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    const navbar = document.getElementById('navbarMenu');
+    if (navbar.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+    }
+}
+
+
+// 2. CATEGORIES
+
+const categories = [
+    {name:"Education", icon:"🎓"},
+    {name:"Agriculture", icon:"🌾"},
+    {name:"Healthcare", icon:"🏥"},
+    {name:"Women Welfare", icon:"👩"},
+    {name:"Employment", icon:"💼"},
+    {name:"Housing", icon:"🏠"},
+    {name:"Financial Assistance", icon:"💰"},
+    {name:"Skill Development", icon:"🛠️"},
+    {name:"Entrepreneurship", icon:"🚀"},
+    {name:"Social Security", icon:"🤝"},
+    {name:"Disability Support", icon:"♿"},
+    {name:"Senior Citizens", icon:"👴"},
+    {name:"Rural Development", icon:"🏡"},
+    {name:"Child Welfare", icon:"🧒"},
+    {name:"Food Security", icon:"🍚"}
+];
+
+const categoryList = document.getElementById("categoryList");
+
+categories.forEach(category => {
+    categoryList.innerHTML += `
+        <div class="col-md-4 col-lg-3">
+            <div class="category-card text-center">
+                <div class="category-icon">${category.icon}</div>
+                <h6 class="fw-bold">${category.name}</h6>
+                <button class="btn btn-sm btn-outline-success mt-2"
+                onclick="chooseCategory('${category.name}')">
+                    Explore
+                </button>
+            </div>
+        </div>
+    `;
+});
+
+
+// 3. SUPPORT NEEDS
+
+const supportOptions = document.getElementById("supportOptions");
+
+categories.forEach(category => {
+    supportOptions.innerHTML += `
+        <div class="col-md-6">
+            <label class="form-check border rounded p-3">
+                <input class="form-check-input me-2"
+                type="checkbox" value="${category.name}"
+                name="support">
+                ${category.icon} ${category.name}
+            </label>
+        </div>
+    `;
+});
+
+
+// 4. DEMONSTRATION SCHEME DATA
+// These are fictional sample records, not verified schemes.
+
+const schemes = [
+    {
+        id:1,
+        name:"Student Education Support (Demo)",
+        category:"Education",
+        occupations:["student"],
+        maxIncome:500000,
+        description:"Illustrative education support programme.",
+        eligibility:"Example criteria: Students meeting the stated income and education requirements.",
+        benefits:"Illustrative educational financial assistance.",
+        documents:"Example: Student ID, income certificate and address proof."
+    },
+    {
+        id:2,
+        name:"Farmer Development Support (Demo)",
+        category:"Agriculture",
+        occupations:["farmer"],
+        maxIncome:600000,
+        description:"Illustrative support for agricultural activities.",
+        eligibility:"Example criteria: Individuals engaged in agriculture.",
+        benefits:"Illustrative agricultural support.",
+        documents:"Example: Identity proof and relevant agricultural records."
+    },
+    {
+        id:3,
+        name:"Health Assistance Programme (Demo)",
+        category:"Healthcare",
+        occupations:["student","farmer","worker","business","employed","unemployed","other"],
+        maxIncome:500000,
+        description:"Illustrative healthcare assistance programme.",
+        eligibility:"Example criteria: Individuals meeting the programme's income requirements.",
+        benefits:"Illustrative healthcare support.",
+        documents:"Example: Identity proof and relevant supporting documents."
+    },
+    {
+        id:4,
+        name:"Women Empowerment Support (Demo)",
+        category:"Women Welfare",
+        occupations:["student","farmer","worker","business","employed","unemployed","other"],
+        maxIncome:500000,
+        description:"Illustrative support for women's development.",
+        eligibility:"Example criteria: Applicants meeting programme-specific conditions.",
+        benefits:"Illustrative development and financial support.",
+        documents:"Example: Identity proof and supporting certificates."
+    },
+    {
+        id:5,
+        name:"Employment Skill Support (Demo)",
+        category:"Skill Development",
+        occupations:["student","worker","unemployed"],
+        maxIncome:500000,
+        description:"Illustrative skill development programme.",
+        eligibility:"Example criteria: Applicants interested in skill development.",
+        benefits:"Illustrative training and skill support.",
+        documents:"Example: Identity proof and educational records."
+    },
+    {
+        id:6,
+        name:"Housing Assistance (Demo)",
+        category:"Housing",
+        occupations:["student","farmer","worker","business","employed","unemployed","other"],
+        maxIncome:400000,
+        description:"Illustrative housing assistance programme.",
+        eligibility:"Example criteria: Applicants meeting programme-specific housing and income conditions.",
+        benefits:"Illustrative housing support.",
+        documents:"Example: Address proof and income certificate."
+    },
+    {
+        id:7,
+        name:"Small Business Development (Demo)",
+        category:"Entrepreneurship",
+        occupations:["business"],
+        maxIncome:800000,
+        description:"Illustrative entrepreneurship support.",
+        eligibility:"Example criteria: Individuals planning or operating a small business.",
+        benefits:"Illustrative business development support.",
+        documents:"Example: Identity proof and business details."
+    },
+    {
+        id:8,
+        name:"Social Security Support (Demo)",
+        category:"Social Security",
+        occupations:["worker","unemployed","other"],
+        maxIncome:400000,
+        description:"Illustrative social security assistance.",
+        eligibility:"Example criteria: Applicants meeting programme-specific conditions.",
+        benefits:"Illustrative social security support.",
+        documents:"Example: Identity proof and income certificate."
+    }
+];
+
+
+// 5. PROFILE AND MATCHING
+
+let userProfile = {};
+let matchedSchemes = [];
+
+document.getElementById("profileForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const age = Number(document.getElementById("age").value);
+    const income = Number(document.getElementById("income").value);
+
+    if (age < 1 || age > 120 || income < 0) {
+        alert("Please enter valid details.");
+        return;
+    }
+
+    const selectedNeeds = Array.from(
+        document.querySelectorAll('input[name="support"]:checked')
+    ).map(input => input.value);
+
+    userProfile = {
+        age: age,
+        state: document.getElementById("state").value,
+        income: income,
+        occupation: document.getElementById("occupation").value,
+        needs: selectedNeeds
+    };
+
+    matchedSchemes = schemes.map(scheme => {
+
+        let score = 0;
+
+        // Support category match
+        if (userProfile.needs.includes(scheme.category)) {
+            score += 50;
+        }
+
+        // Occupation match
+        if (scheme.occupations.includes(userProfile.occupation)) {
+            score += 30;
+        }
+
+        // Income comparison
+        if (userProfile.income <= scheme.maxIncome) {
+            score += 20;
+        }
+
+        return {
+            ...scheme,
+            score: score
+        };
+
+    })
+    .filter(scheme => scheme.score > 0)
+    .sort((a,b) => b.score - a.score)
+    .slice(0,5);
+
+    displayResults();
+});
+
+
+// 6. DISPLAY MATCHING RESULTS
+
+function displayResults() {
+
+    const resultsList = document.getElementById("resultsList");
+
+    if (matchedSchemes.length === 0) {
+        resultsList.innerHTML = `
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No sample matches were found.
+                    Try selecting a support need in your profile.
+                </div>
+            </div>
+        `;
+    } else {
+        resultsList.innerHTML = matchedSchemes.map(scheme => `
+            <div class="col-md-6">
+                <div class="scheme-card">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="match-score">
+                            ${scheme.score}% Match
+                        </span>
+                        <span class="small-note">Demo record</span>
+                    </div>
+
+                    <h5 class="mt-3">${scheme.name}</h5>
+
+                    <p class="text-muted">${scheme.description}</p>
+
+                    <p><strong>Category:</strong> ${scheme.category}</p>
+
+                    <button class="btn-green"
+                    onclick="viewDetails(${scheme.id})">
+                        View Details →
+                    </button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    showPage("results");
+}
+
+
+// 7. VIEW SCHEME DETAILS
+
+function viewDetails(id) {
+
+    const scheme = schemes.find(item => item.id === id);
+
+    if (!scheme) return;
+
+    document.getElementById("detailTitle").textContent = scheme.name;
+
+    document.getElementById("detailDescription").textContent =
+        scheme.description;
+
+    document.getElementById("detailEligibility").textContent =
+        scheme.eligibility;
+
+    document.getElementById("detailBenefits").textContent =
+        scheme.benefits;
+
+    document.getElementById("detailDocuments").textContent =
+        scheme.documents;
+
+    showPage("details");
+}
+
+
+// 8. CATEGORY FILTER
+
+function chooseCategory(category) {
+
+    document.querySelectorAll('input[name="support"]').forEach(input => {
+        input.checked = input.value === category;
+    });
+
+    showPage("profile");
+}
+
+</script>
+
+</body>
+</html>
