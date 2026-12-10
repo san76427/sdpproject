@@ -460,10 +460,10 @@ footer {
             with the responsible government department.
         </p>
 
-        <a href="https://www.myscheme.gov.in/"
+        <a id="officialSchemeLink" href="https://www.myscheme.gov.in/"
         target="_blank" rel="noopener noreferrer"
         class="btn-green">
-            Verify on Official Scheme Portal ↗
+            Apply on Official Scheme Portal ↗
         </a>
     </div>
 </div>
@@ -574,7 +574,8 @@ const schemes = [
         description:"Illustrative education support programme.",
         eligibility:"Example criteria: Students meeting the stated income and education requirements.",
         benefits:"Illustrative educational financial assistance.",
-        documents:"Example: Student ID, income certificate and address proof."
+        documents:"Example: Student ID, income certificate and address proof.",
+        applicationUrl:"https://scholarships.gov.in/"
     },
     {
         id:2,
@@ -585,7 +586,8 @@ const schemes = [
         description:"Illustrative support for agricultural activities.",
         eligibility:"Example criteria: Individuals engaged in agriculture.",
         benefits:"Illustrative agricultural support.",
-        documents:"Example: Identity proof and relevant agricultural records."
+        documents:"Example: Identity proof and relevant agricultural records.",
+        applicationUrl:"https://pmkisan.gov.in/"
     },
     {
         id:3,
@@ -596,7 +598,8 @@ const schemes = [
         description:"Illustrative healthcare assistance programme.",
         eligibility:"Example criteria: Individuals meeting the programme's income requirements.",
         benefits:"Illustrative healthcare support.",
-        documents:"Example: Identity proof and relevant supporting documents."
+        documents:"Example: Identity proof and relevant supporting documents.",
+        applicationUrl:"https://beneficiary.nha.gov.in/"
     },
     {
         id:4,
@@ -607,7 +610,8 @@ const schemes = [
         description:"Illustrative support for women's development.",
         eligibility:"Example criteria: Applicants meeting programme-specific conditions.",
         benefits:"Illustrative development and financial support.",
-        documents:"Example: Identity proof and supporting certificates."
+        documents:"Example: Identity proof and supporting certificates.",
+        applicationUrl:"https://pmmvy.wcd.gov.in/"
     },
     {
         id:5,
@@ -618,7 +622,8 @@ const schemes = [
         description:"Illustrative skill development programme.",
         eligibility:"Example criteria: Applicants interested in skill development.",
         benefits:"Illustrative training and skill support.",
-        documents:"Example: Identity proof and educational records."
+        documents:"Example: Identity proof and educational records.",
+        applicationUrl:"https://www.skillindiadigital.gov.in/"
     },
     {
         id:6,
@@ -629,7 +634,8 @@ const schemes = [
         description:"Illustrative housing assistance programme.",
         eligibility:"Example criteria: Applicants meeting programme-specific housing and income conditions.",
         benefits:"Illustrative housing support.",
-        documents:"Example: Address proof and income certificate."
+        documents:"Example: Address proof and income certificate.",
+        applicationUrl:"https://pmaymis.gov.in/"
     },
     {
         id:7,
@@ -640,7 +646,8 @@ const schemes = [
         description:"Illustrative entrepreneurship support.",
         eligibility:"Example criteria: Individuals planning or operating a small business.",
         benefits:"Illustrative business development support.",
-        documents:"Example: Identity proof and business details."
+        documents:"Example: Identity proof and business details.",
+        applicationUrl:"https://www.mudra.org.in/"
     },
     {
         id:8,
@@ -651,7 +658,8 @@ const schemes = [
         description:"Illustrative social security assistance.",
         eligibility:"Example criteria: Applicants meeting programme-specific conditions.",
         benefits:"Illustrative social security support.",
-        documents:"Example: Identity proof and income certificate."
+        documents:"Example: Identity proof and income certificate.",
+        applicationUrl:"https://maandhan.in/"
     }
 ];
 
@@ -784,6 +792,9 @@ function viewDetails(id) {
 
     document.getElementById("detailDocuments").textContent =
         scheme.documents;
+
+    document.getElementById("officialSchemeLink").href =
+        scheme.applicationUrl;
 
     showPage("details");
 }
